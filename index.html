@@ -39,7 +39,8 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   html{scroll-behavior:smooth}
   html,body{overflow-x:clip}
   body{
-    margin:0;background:var(--bg);color:var(--ink);
+    margin:0;color:var(--ink);
+    background:linear-gradient(180deg,#ffffff 0%,#f7faff 42%,#ffffff 100%);
     font-family:Manrope,system-ui,-apple-system,sans-serif;
     line-height:1.65;-webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -50,6 +51,42 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   ::selection{background:var(--blue);color:#fff}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .bn{font-family:"Hind Siliguri",Manrope,sans-serif}
+
+  /* ---------- page background: fine blueprint grid, kept very light ----------
+     One fixed layer behind everything, so the grid stays continuous down
+     the page and shows mainly in the gutters and whitespace; cards and
+     tiles are solid white and sit above it. CSS gradients only. */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);
+    background-size:32px 32px;
+  }
+  /* hero: one soft blue glow behind the photo side, a gentle white calm
+     behind the headline, both fading out before the section ends */
+  .hero{position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(640px 420px at 84% 14%,rgba(0,102,255,.10),transparent 65%),
+      radial-gradient(560px 360px at 20% 40%,rgba(255,255,255,.55),transparent 70%);
+    -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 98%);
+            mask-image:linear-gradient(180deg,#000 60%,transparent 98%);
+  }
+  .hero>.wrap{position:relative;z-index:1}
+  /* closing contact: the same soft glow, low and to the left */
+  #contact{position:relative}
+  #contact::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(580px 380px at 16% 88%,rgba(0,102,255,.08),transparent 65%);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 32%);
+            mask-image:linear-gradient(180deg,transparent,#000 32%);
+  }
+  #contact>.wrap{position:relative;z-index:1}
+  @media print{
+    body::before,.hero::before,#contact::before{display:none}
+  }
 
   /* gentle entrance + scroll reveal (light animation only) */
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -217,7 +254,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
 
   /* ---------- sections ---------- */
   section.block{padding:88px 0;scroll-margin-top:64px}
-  section.block.soft{background:var(--soft)}
+  /* soft sections keep their pale tint, translucent so the grid
+     continues faintly underneath instead of stopping at the edge */
+  section.block.soft{background:rgba(244,247,253,.66)}
   .sec-head{margin-bottom:36px;max-width:640px}
   h2{
     font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.02em;
