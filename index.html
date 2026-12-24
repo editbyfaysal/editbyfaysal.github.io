@@ -52,16 +52,18 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .bn{font-family:"Hind Siliguri",Manrope,sans-serif}
 
-  /* ---------- page background: fine blueprint grid, kept very light ----------
-     One fixed layer behind everything, so the grid stays continuous down
-     the page and shows mainly in the gutters and whitespace; cards and
-     tiles are solid white and sit above it. CSS gradients only. */
+  /* ---------- page background: soft dot pattern, kept very light ----------
+     One fixed layer behind everything, so the dots stay continuous down
+     the page and show mainly in the gutters and whitespace; cards and
+     tiles are solid white and sit above it. The mask keeps the dots a
+     touch more present up in the hero and lets them fade gently toward
+     the lower page. CSS gradients only. */
   body::before{
     content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);
-    background-size:32px 32px;
+    background-image:radial-gradient(circle,rgba(37,99,235,.13) 1.5px,transparent 2px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.82) 38%,rgba(0,0,0,.62) 100%);
+            mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.82) 38%,rgba(0,0,0,.62) 100%);
   }
   /* hero: one soft blue glow behind the photo side, a gentle white calm
      behind the headline, both fading out before the section ends */
@@ -254,8 +256,8 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
 
   /* ---------- sections ---------- */
   section.block{padding:88px 0;scroll-margin-top:64px}
-  /* soft sections keep their pale tint, translucent so the grid
-     continues faintly underneath instead of stopping at the edge */
+  /* soft sections keep their pale tint, translucent so the dots
+     continue faintly underneath instead of stopping at the edge */
   section.block.soft{background:rgba(244,247,253,.66)}
   .sec-head{margin-bottom:36px;max-width:640px}
   h2{
