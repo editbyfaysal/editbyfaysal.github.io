@@ -52,6 +52,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     background:var(--bg);
     font-family:Manrope,system-ui,-apple-system,sans-serif;
     line-height:1.65;-webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   img{max-width:100%;display:block}
@@ -92,6 +93,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     position:sticky;top:0;z-index:50;
     background:#fff;
     border-bottom:1px solid var(--line);
+    /* own compositor layer: the sticky bar then rides the scroll
+       instead of being repainted under the moving page */
+    transform:translateZ(0);
   }
   .nav{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
   .brand{text-decoration:none;line-height:1.2;margin-right:auto;min-width:0}
@@ -205,16 +209,22 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .loops{border-top:1px solid var(--line);padding:56px 0 64px}
   .loop-label{font-family:Sora,sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 16px}
   .loop-label + .marquee{margin-bottom:40px}
-  .marquee{
-    overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  /* edge fade is two white gradient overlays, not a mask: a mask
+     forces the phone to re-render the whole moving track through
+     the mask every frame, which is what made scrolling stutter.
+     Same fade, same loop, but the track now just slides on the GPU */
+  .marquee{position:relative;overflow:hidden;contain:layout paint}
+  .marquee::before,.marquee::after{
+    content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none;
   }
-  .marquee-track{display:flex;width:max-content;animation:loopMove 42s linear infinite}
+  .marquee::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+  .marquee::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+  .marquee-track{display:flex;width:max-content;animation:loopMove 42s linear infinite;
+    will-change:transform;backface-visibility:hidden}
   .marquee.reverse .marquee-track{animation-direction:reverse;animation-duration:34s}
   .marquee:hover .marquee-track{animation-play-state:paused}
   .anim-paused,.anim-paused *{animation-play-state:paused!important}
-  @keyframes loopMove{to{transform:translateX(-50%)}}
+  @keyframes loopMove{to{transform:translate3d(-50%,0,0)}}
   /* one uniform tile for every brand logo and creator photo */
   .logo-slot{
     flex:0 0 auto;width:132px;height:99px;margin:0 6px;position:relative;
@@ -518,7 +528,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     from{transform:translate(-5px,2px) rotate(-.7deg)}
     to{transform:translate(5px,-3px) rotate(.7deg)}
   }
-  .float-chip{animation:pillSway 4.8s ease-in-out infinite alternate}
+  /* will-change keeps each swaying pill on its own GPU layer, so its
+     shadow is painted once instead of repainted every frame */
+  .float-chip{animation:pillSway 4.8s ease-in-out infinite alternate;will-change:transform}
   /* left, near head height, pushed out from the frame */
   .chip-views{top:15%;left:-36px;right:auto;bottom:auto;animation-duration:4.6s}
   /* above the top-right, closer in */
@@ -762,6 +774,24 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .logo-slot{width:112px;height:84px;margin:0 4px}
     .creator-name{font-size:.56rem;left:5px;bottom:5px}
     .brand b{font-size:.94rem}
+  }
+  /* phones have no hover, but a touch still triggers :hover — the
+     lift/shadow transitions then fire mid-scroll and stick after
+     the tap, which reads as lag. Hover effects stay exactly as
+     they are on mouse/trackpad devices; touch simply skips them */
+  @media (hover:none){
+    .btn:hover,.skill:hover,.tool-chip:hover,.work-card:hover,
+    .work-card:hover .thumb img,.svc:hover,.tag:hover,
+    .core-skill:hover,.svc-mini:hover,
+    .cine-tags span:hover,.showreel-frame:hover img{transform:none;box-shadow:none}
+    .award-card:hover{transform:none}
+    .showreel-frame:hover .showreel-play{transform:translate(-50%,-50%)}
+    .btn-blue:hover{background:var(--blue)}
+    .btn-outline:hover{border-color:var(--line)}
+    .nav nav a:hover{background:transparent;color:var(--muted)}
+    .chip:hover{color:var(--muted);border-color:var(--line)}
+    .chip[aria-pressed="true"]:hover{color:#fff;border-color:var(--blue)}
+    .marquee:hover .marquee-track{animation-play-state:running}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -1478,7 +1508,7 @@ const WORK = [
       prewarm = null;
     }
   }
-  function prewarmPlayer(item) {
+  function prewarmPlayer(item, fromTouch) {
     if (!item || !item.youtube) return;
     if (prewarm && prewarm.id === item.youtube) return;
     discardPrewarm();
@@ -1486,17 +1516,34 @@ const WORK = [
     iframe.className = "player-prewarm";
     iframe.setAttribute("aria-hidden", "true");
     iframe.setAttribute("tabindex", "-1");
-    var entry = { id: item.youtube, iframe: iframe, ready: false };
+    var entry = { id: item.youtube, iframe: iframe, ready: false, touch: !!fromTouch };
     prewarm = entry;
     iframe.addEventListener("load", function () { ytListen(iframe); });
     document.body.appendChild(iframe);
   }
-  function schedulePrewarm(item) {
+  var prewarmTimerTouch = false;
+  function schedulePrewarm(item, fromTouch) {
     /* small hover-intent delay so sweeping the mouse across the
        grid does not load a player for every card it crosses */
     if (prewarmTimer) clearTimeout(prewarmTimer);
-    prewarmTimer = setTimeout(function () { prewarmPlayer(item); }, 140);
+    prewarmTimerTouch = !!fromTouch;
+    prewarmTimer = setTimeout(function () {
+      prewarmTimer = null;
+      prewarmPlayer(item, fromTouch);
+    }, 140);
   }
+  /* On a phone, most touches on a card are the start of a scroll,
+     not a tap to play. Loading the (heavy) YouTube player for
+     those made scrolling stutter, so a touch-started prewarm is
+     dropped the moment the page actually scrolls; a real tap
+     still gets its head start, and mouse hover / keyboard focus
+     prewarms are left alone. */
+  window.addEventListener("scroll", function () {
+    if (prewarmTimer && prewarmTimerTouch) {
+      clearTimeout(prewarmTimer); prewarmTimer = null;
+    }
+    if (prewarm && prewarm.touch) discardPrewarm();
+  }, { passive: true });
 
   function makeWatermark() {
     /* small centred watermark over the playing video — see-through
@@ -1665,14 +1712,19 @@ const WORK = [
              drive: cardEl.getAttribute("data-drive") };
   }
   grid.addEventListener("pointerover", function (e) {
+    if (e.pointerType === "touch") return; /* touch handled below */
     var cardEl = e.target.closest ? e.target.closest(".work-card") : null;
     if (cardEl) schedulePrewarm(cardItem(cardEl));
   });
-  ["pointerdown", "touchstart", "focusin"].forEach(function (type) {
+  ["pointerdown", "touchstart"].forEach(function (type) {
     grid.addEventListener(type, function (e) {
       var cardEl = e.target.closest ? e.target.closest(".work-card") : null;
-      if (cardEl) prewarmPlayer(cardItem(cardEl));
+      if (cardEl) prewarmPlayer(cardItem(cardEl), true);
     }, { passive: true });
+  });
+  grid.addEventListener("focusin", function (e) {
+    var cardEl = e.target.closest ? e.target.closest(".work-card") : null;
+    if (cardEl) prewarmPlayer(cardItem(cardEl));
   });
   grid.addEventListener("click", function (e) {
     var cardEl = e.target.closest ? e.target.closest(".work-card") : null;
@@ -1696,11 +1748,14 @@ const WORK = [
   /* showreel: click swaps the big thumbnail for the player, in place */
   var showreelBtn = document.getElementById("showreelBtn");
   if (showreelBtn) {
-    showreelBtn.addEventListener("pointerover", function () { schedulePrewarm(SHOWREEL); });
-    ["pointerdown", "touchstart", "focus"].forEach(function (type) {
-      showreelBtn.addEventListener(type, function () { prewarmPlayer(SHOWREEL); },
+    showreelBtn.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "touch") schedulePrewarm(SHOWREEL);
+    });
+    ["pointerdown", "touchstart"].forEach(function (type) {
+      showreelBtn.addEventListener(type, function () { prewarmPlayer(SHOWREEL, true); },
         { passive: true });
     });
+    showreelBtn.addEventListener("focus", function () { prewarmPlayer(SHOWREEL); });
     showreelBtn.addEventListener("click", function () {
       var slot = document.getElementById("showreelSlot");
       slot.innerHTML = '<div class="showreel-player"></div>';
@@ -1781,15 +1836,17 @@ const WORK = [
     });
   }
 
-  /* looping animations (brand/creator marquees, process wave) pause
-     while off-screen, so scrolling never competes with them */
+  /* looping animations (hero pills + availability pulse, brand/
+     creator marquees, process wave) pause while off-screen, so
+     scrolling the rest of the page never competes with them;
+     they resume the moment their section is back in view */
   if ("IntersectionObserver" in window && !reduced) {
     var animIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         en.target.classList.toggle("anim-paused", !en.isIntersecting);
       });
     }, { rootMargin: "80px 0px" });
-    document.querySelectorAll(".marquee,.process-flow").forEach(function (el) {
+    document.querySelectorAll(".hero,.marquee,.process-flow").forEach(function (el) {
       el.classList.add("anim-paused");
       animIO.observe(el);
     });
