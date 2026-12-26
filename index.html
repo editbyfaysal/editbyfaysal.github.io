@@ -571,30 +571,17 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .case-row:last-child::after{display:none}
   .case-row.is-why::before{background:var(--blue)}
   .case-row.is-why p{color:var(--ink);font-weight:650}
-  /* My Craft — editor timeline tracks */
-  .craft{margin-top:36px}
-  .craft-head{margin-bottom:14px}
-  .craft-panel{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);
-    border-radius:18px;padding:16px 18px 18px}
-  .craft-panel::before{content:"";position:absolute;top:34px;bottom:14px;left:calc(150px + 16%);
-    width:2px;background:rgba(0,102,255,.28);z-index:0;pointer-events:none}
-  .craft-ruler{position:relative;height:13px;margin:0 0 12px 132px;border-bottom:1px solid var(--line);
-    background:repeating-linear-gradient(90deg,#c4d4ea 0 1px,transparent 1px 36px)}
-  .craft-ruler::after{content:"";position:absolute;left:16%;bottom:-1px;transform:translateX(-50%);
-    border:6px solid transparent;border-top:8px solid var(--blue);border-bottom:0}
-  .craft-tracks{position:relative;z-index:1;display:grid;gap:8px}
-  .craft-track{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:stretch}
-  .craft-label{display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 12px;
-    background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;
-    font-family:Sora,sans-serif;font-weight:600;font-size:.92rem;line-height:1.2}
-  .craft-label small{font-family:Manrope,sans-serif;font-weight:800;font-size:.66rem;letter-spacing:.06em;opacity:.75}
-  .craft-clip{position:relative;display:flex;align-items:center;border-radius:10px;
-    background:var(--blue-soft);border:1px solid #d6e6ff;
-    padding:10px 14px 10px 18px;color:var(--muted);font-weight:600;font-size:.94rem;line-height:1.45;
-    margin-left:var(--x,0%);margin-right:var(--r,0%)}
-  .craft-track:nth-child(even) .craft-clip{background:#f0f6ff}
-  .craft-clip::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:4px;
-    background:var(--blue)}
+  /* My Craft — compact: small title, seven light pills, no box */
+  .craft{display:flex;align-items:flex-start;gap:28px;margin-top:34px}
+  .craft-head{flex:0 0 auto;padding-top:7px}
+  .craft-head h3{font-family:Sora,sans-serif;font-weight:600;font-size:1rem;line-height:1.3;margin:0}
+  .craft-head span{display:block;width:34px;height:3px;border-radius:3px;margin-top:7px;
+    background:linear-gradient(90deg,var(--blue),#4d94ff)}
+  .craft-pills{display:flex;flex-wrap:wrap;gap:9px;flex:1 1 auto;min-width:0}
+  .craft-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;
+    border:1px solid #d6e6ff;border-radius:999px;padding:8px 15px;
+    color:var(--muted);font-size:.9rem;font-weight:600;line-height:1.4;white-space:nowrap}
+  .craft-pill b{color:var(--ink);font-weight:800}
   /* About commitment card */
   .commit-card{position:relative;overflow:hidden;margin-top:26px;background:#fff;
     border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -614,13 +601,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .case-card h3{font-size:1.28rem}
     .case-big-num{font-size:1.8rem}
     .case-icon{width:42px;height:42px;border-radius:12px}
-    .craft-panel{padding:14px}
-    .craft-panel::before{display:none}
-    .craft-ruler{margin-left:100px}
-    .craft-track{grid-template-columns:92px 1fr;gap:8px}
-    .craft-label{padding:9px 8px;font-size:.78rem;gap:5px}
-    .craft-label small{font-size:.6rem}
-    .craft-clip{margin-left:0;margin-right:0;padding:9px 11px 9px 16px;font-size:.88rem}
+    .craft{flex-direction:column;gap:14px;margin-top:30px}
+    .craft-head{padding-top:0}
+    .craft-pill{padding:7px 13px;font-size:.86rem;white-space:normal}
     .commit-card{padding:20px}
   }
   .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -976,7 +959,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   @media (hover:hover) and (pointer:fine){
     .brand, .nav nav a, .btn, .avail, .hstat, .logo-slot, .showreel-frame, .think-card,
     .core-skill, .skill, .cine-strip, .cine-tags span, .tool-panel, .tool-chip, .svc,
-    .svc-mini, .tag, .case-card, .craft-track, .commit-card, .commit-pill, .chip, .work-card, .grade, .p-step, .promise, .award-card,
+    .svc-mini, .tag, .case-card, .craft-pill, .commit-card, .commit-pill, .chip, .work-card, .grade, .p-step, .promise, .award-card,
     .faq-item, .contact-card, .wa-number, .mail-link, input[type="text"], select, textarea,
     .foot a, .lightbox-close{
       position:relative;transform-origin:center;
@@ -1007,7 +990,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -1015,7 +998,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .craft-track:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .craft-pill:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
@@ -1025,7 +1008,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     /* controls nested inside a popping panel grow a touch less on
        their own, so panel + control together still read as one pop
        instead of a double zoom */
-    .js .craft-track:hover{transform:scale(1.015)}
     .js .cine-tags span:hover,.js .tool-chip:hover,.js .commit-pill:hover,
     .js .contact-card .btn:hover,.js .contact-card .wa-number:hover,
     .js .contact-card .mail-link:hover,.js .contact-card input:hover,
@@ -1054,7 +1036,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover,
@@ -1083,7 +1065,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -1091,7 +1073,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .craft-track:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .craft-pill:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
@@ -1290,18 +1272,15 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
       </div>
 
       <div class="craft">
-        <div class="skill-group reveal craft-head"><h3>My Craft</h3><span aria-hidden="true"></span></div>
-        <div class="craft-panel reveal">
-          <div class="craft-ruler" aria-hidden="true"></div>
-          <div class="craft-tracks stagger">
-            <div class="craft-track"><span class="craft-label"><small>V1</small>Hook</span><span class="craft-clip" style="--x:0%;--r:38%">The first 2 seconds, engineered to stop the scroll</span></div>
-            <div class="craft-track"><span class="craft-label"><small>V2</small>Cut</span><span class="craft-clip" style="--x:6%;--r:8%">Pacing that never lets attention breathe out</span></div>
-            <div class="craft-track"><span class="craft-label"><small>V3</small>Motion</span><span class="craft-clip" style="--x:14%;--r:20%">Graphics that explain, not decorate</span></div>
-            <div class="craft-track"><span class="craft-label"><small>A1</small>Sound</span><span class="craft-clip" style="--x:4%;--r:4%">Music, SFX and silence, placed on purpose</span></div>
-            <div class="craft-track"><span class="craft-label"><small>V4</small>Colour</span><span class="craft-clip" style="--x:18%;--r:10%">A grade that makes phone footage feel premium</span></div>
-            <div class="craft-track"><span class="craft-label"><small>V5</small>Captions</span><span class="craft-clip" style="--x:10%;--r:16%">Built for silent viewers, word by word</span></div>
-            <div class="craft-track"><span class="craft-label"><small>V6</small>Thumbnail</span><span class="craft-clip" style="--x:24%;--r:24%">The promise the video then keeps</span></div>
-          </div>
+        <div class="craft-head reveal"><h3>My Craft</h3><span aria-hidden="true"></span></div>
+        <div class="craft-pills stagger">
+          <span class="craft-pill"><b>Hook</b> — stop the scroll</span>
+          <span class="craft-pill"><b>Cut</b> — pacing that holds</span>
+          <span class="craft-pill"><b>Motion</b> — graphics that explain</span>
+          <span class="craft-pill"><b>Sound</b> — music &amp; SFX</span>
+          <span class="craft-pill"><b>Colour</b> — premium grade</span>
+          <span class="craft-pill"><b>Captions</b> — word by word</span>
+          <span class="craft-pill"><b>Thumbnail</b> — the promise they click</span>
         </div>
       </div>
 
