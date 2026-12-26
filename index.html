@@ -131,7 +131,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     text-decoration:none;font-weight:700;font-size:.95rem;cursor:pointer;
     border-radius:999px;padding:12px 24px;border:1px solid transparent;
-    transition:background .2s ease,border-color .2s ease,transform .2s ease;
+    transition:background .2s ease,border-color .2s ease,transform .26s cubic-bezier(.22,.61,.36,1);
   }
   .btn-blue{background:var(--blue);color:#fff}
   .btn-blue:hover{background:var(--blue-deep)}
@@ -178,7 +178,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     box-shadow:0 24px 50px rgba(16,30,51,.16);
   }
   .portrait-img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
-    transition:transform .45s ease}
+    transition:transform .26s cubic-bezier(.22,.61,.36,1)}
   .portrait-wrap.is-hover .portrait-img{transform:scale(1.015)}
   /* soft light that follows the cursor, only while it is on the photo */
   .portrait-shine{
@@ -330,8 +330,8 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .work-card:hover{border-color:#c4d4ea}
   .thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--blue-soft)}
   .work-meta{display:block}
-  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-  .work-card:hover .thumb img{transform:scale(1.015)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .26s cubic-bezier(.22,.61,.36,1)}
+  .work-card:hover .thumb img{transform:scale(1.01)}
   .thumb .ph{
     position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;color:var(--muted);
@@ -452,7 +452,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     box-shadow:0 24px 50px rgba(16,30,51,.14);
   }
   .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
-    transition:transform .45s ease}
+    transition:transform .26s cubic-bezier(.22,.61,.36,1)}
   .about-photo.is-hover img{transform:scale(1.015)}
   /* soft light that follows the cursor, only while it is on the photo */
   .about-photo-shine{
@@ -511,7 +511,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
      working with me / FAQ — text only, light, same white-blue
      language, no images so the page stays fast ---------- */
   #thinking{padding:48px 0 72px}
-  #caseStudies{padding:0 0 72px}
+  #caseStudies{padding:0 0 62px}
   #process{padding-bottom:56px}
   #working{padding:0 0 64px}
   #faq{padding:72px 0 0}
@@ -528,7 +528,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   }
   .think-card h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.08rem;line-height:1.3;margin:10px 0 6px}
   .think-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6}
-  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .case-card{
     background:#fff;border:1px solid var(--line);border-radius:16px;
     padding:24px;transition:border-color .25s ease;
@@ -536,7 +536,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .case-card:hover{border-color:#c4d4ea}
   .case-tag{
     display:inline-block;background:var(--blue-soft);color:var(--blue-deep);
-    border-radius:999px;padding:4px 13px;font-size:.78rem;font-weight:800;
+    border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:800;
     letter-spacing:.04em;
   }
   .case-card h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.15rem;margin:14px 0 0}
@@ -545,25 +545,25 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;
     text-transform:uppercase;color:var(--blue);margin-bottom:3px;
   }
-  .case-row p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
+  .case-row p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.52}
   .case-row p b{color:var(--ink);font-weight:700}
 
   /* creative story cards: gradient top edge, big number, icon,
      and a Problem -> My move -> Why it works flow rail */
-  .case-card{position:relative;overflow:hidden;padding:28px 28px 26px}
+  .case-card{position:relative;overflow:hidden;padding:21px 23px 19px}
   .case-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
     background:linear-gradient(90deg,var(--blue),#4d94ff,var(--blue-deep))}
   .case-top{display:flex;align-items:center;gap:14px}
-  .case-icon{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+  .case-icon{width:39px;height:39px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
     background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;
     box-shadow:0 8px 18px rgba(0,102,255,.22)}
-  .case-icon svg{width:23px;height:23px;display:block}
-  .case-big-num{font-family:Sora,sans-serif;font-weight:700;font-size:2.15rem;line-height:1;
+  .case-icon svg{width:20px;height:20px;display:block}
+  .case-big-num{font-family:Sora,sans-serif;font-weight:700;font-size:1.65rem;line-height:1;
     letter-spacing:-.03em;color:var(--blue)}
   .case-top .case-tag{margin-left:auto}
-  .case-card h3{font-size:1.42rem;line-height:1.22;margin-top:18px;letter-spacing:-.015em}
+  .case-card h3{font-size:1.2rem;line-height:1.22;margin-top:13px;letter-spacing:-.015em}
   .case-flow{margin-top:6px}
-  .case-row{position:relative;padding-left:34px;margin-top:18px}
+  .case-row{position:relative;padding-left:29px;margin-top:12px}
   .case-row::before{content:"";position:absolute;left:2px;top:3px;width:11px;height:11px;border-radius:50%;
     background:#fff;border:3px solid var(--blue);z-index:1}
   .case-row::after{content:"";position:absolute;left:7px;top:22px;bottom:-20px;width:2px;
@@ -571,17 +571,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .case-row:last-child::after{display:none}
   .case-row.is-why::before{background:var(--blue)}
   .case-row.is-why p{color:var(--ink);font-weight:650}
-  /* My Craft — compact: small title, seven light pills, no box */
-  .craft{display:flex;align-items:flex-start;gap:28px;margin-top:34px}
-  .craft-head{flex:0 0 auto;padding-top:7px}
-  .craft-head h3{font-family:Sora,sans-serif;font-weight:600;font-size:1rem;line-height:1.3;margin:0}
-  .craft-head span{display:block;width:34px;height:3px;border-radius:3px;margin-top:7px;
-    background:linear-gradient(90deg,var(--blue),#4d94ff)}
-  .craft-pills{display:flex;flex-wrap:wrap;gap:9px;flex:1 1 auto;min-width:0}
-  .craft-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;
-    border:1px solid #d6e6ff;border-radius:999px;padding:8px 15px;
-    color:var(--muted);font-size:.9rem;font-weight:600;line-height:1.4;white-space:nowrap}
-  .craft-pill b{color:var(--ink);font-weight:800}
   /* About commitment card */
   .commit-card{position:relative;overflow:hidden;margin-top:26px;background:#fff;
     border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -598,12 +587,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .commit-pill{display:inline-flex;align-items:center;background:var(--blue-soft);color:var(--blue-deep);
     border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;line-height:1.35}
   @media (max-width:640px){
-    .case-card h3{font-size:1.28rem}
-    .case-big-num{font-size:1.8rem}
-    .case-icon{width:42px;height:42px;border-radius:12px}
-    .craft{flex-direction:column;gap:14px;margin-top:30px}
-    .craft-head{padding-top:0}
-    .craft-pill{padding:7px 13px;font-size:.86rem;white-space:normal}
+    .case-card h3{font-size:1.13rem}
+    .case-big-num{font-size:1.45rem}
+    .case-icon{width:37px;height:37px;border-radius:11px}
     .commit-card{padding:20px}
   }
   .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -643,7 +629,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   }
   @media (max-width:560px){
     .promise-grid{grid-template-columns:1fr}
-    .think-card,.case-card{padding:20px}
+    .think-card{padding:20px}.case-card{padding:18px}
     .faq-item summary{font-size:.98rem;padding:16px 40px 16px 0}
     .faq-item p{padding-right:8px}
   }
@@ -711,40 +697,48 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   }
 
 
-  /* cinematography panel — same quiet white language as the skill
-     chips and software panels, nothing shouting for attention */
+  /* cinematography panel — highlighted so it stands out from the
+     skill chips around it, in the same creative language as the
+     commitment card: blue gradient top edge, stronger blue stroke,
+     soft blue tint and ring, filled pin on the corner */
   .cine-strip{
     position:relative;
-    margin-top:42px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    margin-top:30px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    background:linear-gradient(180deg,#eef5ff,#ffffff 72%);
+    border:2px solid #8fbcff;border-radius:16px;padding:20px 22px;
+    box-shadow:0 0 0 4px var(--blue-soft),0 12px 28px rgba(0,102,255,.10);
   }
+  .cine-strip::before{content:"";position:absolute;top:0;left:16px;right:16px;height:4px;
+    border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,var(--blue),#4d94ff,var(--blue-deep))}
   .cine-strip .cine-icon{
-    width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
-    background:var(--blue-soft);color:var(--blue-deep);
+    width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;
+    box-shadow:0 8px 18px rgba(0,102,255,.25);
   }
   .cine-strip .cine-icon svg{width:22px;height:22px;display:block}
   .cine-strip .cine-copy{flex:1 1 260px;min-width:0}
-  .cine-strip h3{font-family:Sora,sans-serif;font-weight:600;font-size:1rem;margin:0;line-height:1.3}
-  .cine-strip p{margin:3px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+  .cine-strip h3{font-family:Sora,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.01em;margin:0;line-height:1.3}
+  .cine-strip p{margin:4px 0 0;color:#42536b;font-size:.9rem;line-height:1.55}
   .cine-tags{display:flex;flex-wrap:wrap;gap:7px;flex:1 1 300px}
   .cine-tags span{
     display:inline-block;
-    background:#fff;border:1px solid var(--line);color:var(--ink);
+    background:#fff;border:1px solid #b9d4ff;color:var(--blue-deep);
     border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;white-space:nowrap;
     transition:border-color .2s ease,transform .2s ease;
   }
-  .cine-tags span:hover{border-color:#c4d4ea}
+  .cine-tags span:hover{border-color:var(--blue);background:var(--blue-soft)}
   /* little push-pin overlapping the panel's top-left corner, as if
      this portion is pinned onto the page */
   .cine-pin{
     position:absolute;top:-14px;left:16px;z-index:2;
     width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-    background:#fff;border:1px solid var(--line);color:var(--blue);
-    box-shadow:0 6px 16px rgba(16,30,51,.16);transform:rotate(-14deg);
+    background:var(--blue);border:2px solid #fff;color:#fff;
+    box-shadow:0 6px 16px rgba(0,102,255,.35);transform:rotate(-14deg);
     pointer-events:none;
   }
   .cine-pin svg{width:17px;height:17px;display:block}
-  @media (max-width:560px){.cine-strip{padding:16px;gap:14px}.cine-strip .cine-icon{width:38px;height:38px}.cine-pin{left:12px}}
+  @media (max-width:560px){.cine-strip{padding:18px 16px;gap:14px;margin-top:26px}.cine-strip .cine-icon{width:38px;height:38px}.cine-pin{left:12px}}
 
   /* ---------- showreel ---------- */
   .showreel{padding:72px 0 8px}
@@ -753,8 +747,8 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0a1626;
     box-shadow:0 30px 60px rgba(16,30,51,.22);text-align:left;
   }
-  .showreel-frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-  .showreel-frame:hover img{transform:scale(1.025)}
+  .showreel-frame img{width:100%;height:100%;object-fit:cover;transition:transform .26s cubic-bezier(.22,.61,.36,1)}
+  .showreel-frame:hover img{transform:scale(1.01)}
   .showreel-frame:focus-visible{outline:3px solid rgba(0,102,255,.55);outline-offset:4px}
   .showreel-shade{
     position:absolute;inset:0;pointer-events:none;
@@ -959,38 +953,40 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   @media (hover:hover) and (pointer:fine){
     .brand, .nav nav a, .btn, .avail, .hstat, .logo-slot, .showreel-frame, .think-card,
     .core-skill, .skill, .cine-strip, .cine-tags span, .tool-panel, .tool-chip, .svc,
-    .svc-mini, .tag, .case-card, .craft-pill, .commit-card, .commit-pill, .chip, .work-card, .grade, .p-step, .promise, .award-card,
+    .svc-mini, .tag, .case-card, .commit-card, .commit-pill, .chip, .work-card, .grade, .p-step, .promise, .award-card,
     .faq-item, .contact-card, .wa-number, .mail-link, input[type="text"], select, textarea,
     .foot a, .lightbox-close{
       position:relative;transform-origin:center;
-      transition:transform .22s cubic-bezier(.22,.61,.36,1);
+      transition:transform .26s cubic-bezier(.22,.61,.36,1);
     }
+    .btn,.chip,.tag,.tool-chip,.cine-tags span,.core-skill,.commit-pill,
+    .nav nav a,.foot a,.lightbox-close,.avail{will-change:transform;backface-visibility:hidden}
     /* keep each element's existing colour/border hover fade */
-    .btn{transition:transform .22s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
-    .chip{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,border-color .2s ease,background .2s ease}
-    .tag{transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease,color .2s ease}
-    .tool-chip,.cine-tags span{transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease}
-    .nav nav a,.foot a{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,background .2s ease}
-    .lightbox-close{transition:transform .22s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
+    .btn{transition:transform .26s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
+    .chip{transition:transform .26s cubic-bezier(.22,.61,.36,1),color .2s ease,border-color .2s ease,background .2s ease}
+    .tag{transition:transform .26s cubic-bezier(.22,.61,.36,1),border-color .2s ease,color .2s ease}
+    .tool-chip,.cine-tags span{transition:transform .26s cubic-bezier(.22,.61,.36,1)}
+    .nav nav a,.foot a{transition:transform .26s cubic-bezier(.22,.61,.36,1),color .2s ease,background .2s ease}
+    .lightbox-close{transition:transform .26s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
     .work-card,.core-skill,.skill,.svc-mini,.think-card,.case-card,
     .promise,.tool-panel,.commit-card{
-      transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .25s ease;
+      transition:transform .26s cubic-bezier(.22,.61,.36,1);
     }
-    .wa-number,.mail-link{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease}
+    .wa-number,.mail-link{transition:transform .26s cubic-bezier(.22,.61,.36,1),color .2s ease}
     input[type="text"],select,textarea{
-      transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease,box-shadow .2s ease;
+      transition:transform .26s cubic-bezier(.22,.61,.36,1);
     }
     /* these three carry their own scroll reveal: keep its opacity
        fade, but let the hover pop run at the shared 220ms */
     .js .grade,.js .cine-strip,.js .contact-card{
-      transition:opacity .55s ease,transform .22s cubic-bezier(.22,.61,.36,1);
+      transition:opacity .55s ease,transform .26s cubic-bezier(.22,.61,.36,1);
     }
     /* the shared pop: same smooth zoom everywhere, sitting cleanly
        over neighbouring elements while it lasts */
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -998,12 +994,12 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .craft-pill:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
     .js .lightbox-close:hover{
-      transform:scale(1.03);z-index:2;
+      transform:scale(1.02);z-index:2;
     }
     /* controls nested inside a popping panel grow a touch less on
        their own, so panel + control together still read as one pop
@@ -1012,18 +1008,18 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .contact-card .btn:hover,.js .contact-card .wa-number:hover,
     .js .contact-card .mail-link:hover,.js .contact-card input:hover,
     .js .contact-card select:hover,.js .contact-card textarea:hover{
-      transform:scale(1.02);
+      transform:scale(1.015);
     }
     /* photo frames tilt via JS transform and the hero pills sway via
        animation transform, so their pop uses the separate `scale`
        property — it composes with both instead of fighting them */
     .portrait-frame,.about-photo-frame,.float-chip{
       transform-origin:center;
-      transition:scale .22s cubic-bezier(.22,.61,.36,1);
+      transition:scale .26s cubic-bezier(.22,.61,.36,1);
     }
-    .portrait-frame:hover,.about-photo-frame:hover{scale:1.03;z-index:2}
+    .portrait-frame:hover,.about-photo-frame:hover{scale:1.02;z-index:2}
     .float-chip{pointer-events:auto}
-    .float-chip:hover{scale:1.03;z-index:4}
+    .float-chip:hover{scale:1.02;z-index:4}
     /* no shadow repaint on hover — the scale carries the effect */
     .btn-blue:hover,.btn-outline:hover,.skill:hover,.work-card:hover,
     .svc:hover,.core-skill:hover,.svc-mini:hover{box-shadow:none}
@@ -1036,7 +1032,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover,
@@ -1065,7 +1061,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-pill:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -1073,7 +1069,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .craft-pill:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
@@ -1269,19 +1265,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
         <article class="core-skill"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><h3>Motion Designing</h3></article>
         <article class="core-skill"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><h3>Sound Designing &amp; SFX</h3></article>
         <article class="core-skill"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></span><h3>Thumbnail Design</h3></article>
-      </div>
-
-      <div class="craft">
-        <div class="craft-head reveal"><h3>My Craft</h3><span aria-hidden="true"></span></div>
-        <div class="craft-pills stagger">
-          <span class="craft-pill"><b>Hook</b> — stop the scroll</span>
-          <span class="craft-pill"><b>Cut</b> — pacing that holds</span>
-          <span class="craft-pill"><b>Motion</b> — graphics that explain</span>
-          <span class="craft-pill"><b>Sound</b> — music &amp; SFX</span>
-          <span class="craft-pill"><b>Colour</b> — premium grade</span>
-          <span class="craft-pill"><b>Captions</b> — word by word</span>
-          <span class="craft-pill"><b>Thumbnail</b> — the promise they click</span>
-        </div>
       </div>
 
       <div class="cine-strip reveal">
