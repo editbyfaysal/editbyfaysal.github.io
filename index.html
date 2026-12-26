@@ -547,6 +547,82 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   }
   .case-row p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
   .case-row p b{color:var(--ink);font-weight:700}
+
+  /* creative story cards: gradient top edge, big number, icon,
+     and a Problem -> My move -> Why it works flow rail */
+  .case-card{position:relative;overflow:hidden;padding:28px 28px 26px}
+  .case-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--blue),#4d94ff,var(--blue-deep))}
+  .case-top{display:flex;align-items:center;gap:14px}
+  .case-icon{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;
+    box-shadow:0 8px 18px rgba(0,102,255,.22)}
+  .case-icon svg{width:23px;height:23px;display:block}
+  .case-big-num{font-family:Sora,sans-serif;font-weight:700;font-size:2.15rem;line-height:1;
+    letter-spacing:-.03em;color:var(--blue)}
+  .case-top .case-tag{margin-left:auto}
+  .case-card h3{font-size:1.42rem;line-height:1.22;margin-top:18px;letter-spacing:-.015em}
+  .case-flow{margin-top:6px}
+  .case-row{position:relative;padding-left:34px;margin-top:18px}
+  .case-row::before{content:"";position:absolute;left:2px;top:3px;width:11px;height:11px;border-radius:50%;
+    background:#fff;border:3px solid var(--blue);z-index:1}
+  .case-row::after{content:"";position:absolute;left:7px;top:22px;bottom:-20px;width:2px;
+    background:linear-gradient(180deg,#bcd4fb,#e4eaf2)}
+  .case-row:last-child::after{display:none}
+  .case-row.is-why::before{background:var(--blue)}
+  .case-row.is-why p{color:var(--ink);font-weight:650}
+  /* My Craft — editor timeline tracks */
+  .craft{margin-top:36px}
+  .craft-head{margin-bottom:14px}
+  .craft-panel{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);
+    border-radius:18px;padding:16px 18px 18px}
+  .craft-panel::before{content:"";position:absolute;top:34px;bottom:14px;left:calc(150px + 16%);
+    width:2px;background:rgba(0,102,255,.28);z-index:0;pointer-events:none}
+  .craft-ruler{position:relative;height:13px;margin:0 0 12px 132px;border-bottom:1px solid var(--line);
+    background:repeating-linear-gradient(90deg,#c4d4ea 0 1px,transparent 1px 36px)}
+  .craft-ruler::after{content:"";position:absolute;left:16%;bottom:-1px;transform:translateX(-50%);
+    border:6px solid transparent;border-top:8px solid var(--blue);border-bottom:0}
+  .craft-tracks{position:relative;z-index:1;display:grid;gap:8px}
+  .craft-track{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:stretch}
+  .craft-label{display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 12px;
+    background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;
+    font-family:Sora,sans-serif;font-weight:600;font-size:.92rem;line-height:1.2}
+  .craft-label small{font-family:Manrope,sans-serif;font-weight:800;font-size:.66rem;letter-spacing:.06em;opacity:.75}
+  .craft-clip{position:relative;display:flex;align-items:center;border-radius:10px;
+    background:var(--blue-soft);border:1px solid #d6e6ff;
+    padding:10px 14px 10px 18px;color:var(--muted);font-weight:600;font-size:.94rem;line-height:1.45;
+    margin-left:var(--x,0%);margin-right:var(--r,0%)}
+  .craft-track:nth-child(even) .craft-clip{background:#f0f6ff}
+  .craft-clip::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:4px;
+    background:var(--blue)}
+  /* About commitment card */
+  .commit-card{position:relative;overflow:hidden;margin-top:26px;background:#fff;
+    border:1px solid var(--line);border-radius:16px;padding:22px}
+  .commit-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--blue),#4d94ff,var(--blue-deep))}
+  .about-copy .commit-title{display:flex;align-items:center;gap:10px;margin:0;color:var(--ink);
+    font-family:Sora,sans-serif;font-weight:600;font-size:1.05rem;line-height:1.3}
+  .commit-title .commit-icon{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--blue-soft);color:var(--blue-deep)}
+  .commit-title .commit-icon svg{width:17px;height:17px;display:block}
+  .about-copy .commit-main{margin:12px 0 0;color:var(--ink);font-weight:800;font-size:1.02rem;line-height:1.5}
+  .about-copy .commit-date{margin:4px 0 0;color:var(--blue-deep);font-weight:700;font-size:.98rem;line-height:1.5}
+  .commit-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .commit-pill{display:inline-flex;align-items:center;background:var(--blue-soft);color:var(--blue-deep);
+    border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;line-height:1.35}
+  @media (max-width:640px){
+    .case-card h3{font-size:1.28rem}
+    .case-big-num{font-size:1.8rem}
+    .case-icon{width:42px;height:42px;border-radius:12px}
+    .craft-panel{padding:14px}
+    .craft-panel::before{display:none}
+    .craft-ruler{margin-left:100px}
+    .craft-track{grid-template-columns:92px 1fr;gap:8px}
+    .craft-label{padding:9px 8px;font-size:.78rem;gap:5px}
+    .craft-label small{font-size:.6rem}
+    .craft-clip{margin-left:0;margin-right:0;padding:9px 11px 9px 16px;font-size:.88rem}
+    .commit-card{padding:20px}
+  }
   .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .promise{
     display:flex;gap:11px;align-items:flex-start;
@@ -900,7 +976,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   @media (hover:hover) and (pointer:fine){
     .brand, .nav nav a, .btn, .avail, .hstat, .logo-slot, .showreel-frame, .think-card,
     .core-skill, .skill, .cine-strip, .cine-tags span, .tool-panel, .tool-chip, .svc,
-    .svc-mini, .tag, .case-card, .chip, .work-card, .grade, .p-step, .promise, .award-card,
+    .svc-mini, .tag, .case-card, .craft-track, .commit-card, .commit-pill, .chip, .work-card, .grade, .p-step, .promise, .award-card,
     .faq-item, .contact-card, .wa-number, .mail-link, input[type="text"], select, textarea,
     .foot a, .lightbox-close{
       position:relative;transform-origin:center;
@@ -914,7 +990,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .nav nav a,.foot a{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,background .2s ease}
     .lightbox-close{transition:transform .22s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
     .work-card,.core-skill,.skill,.svc-mini,.think-card,.case-card,
-    .promise,.tool-panel{
+    .promise,.tool-panel,.commit-card{
       transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .25s ease;
     }
     .wa-number,.mail-link{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease}
@@ -931,7 +1007,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -939,7 +1015,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .craft-track:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
@@ -949,7 +1025,8 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     /* controls nested inside a popping panel grow a touch less on
        their own, so panel + control together still read as one pop
        instead of a double zoom */
-    .js .cine-tags span:hover,.js .tool-chip:hover,
+    .js .craft-track:hover{transform:scale(1.015)}
+    .js .cine-tags span:hover,.js .tool-chip:hover,.js .commit-pill:hover,
     .js .contact-card .btn:hover,.js .contact-card .wa-number:hover,
     .js .contact-card .mail-link:hover,.js .contact-card input:hover,
     .js .contact-card select:hover,.js .contact-card textarea:hover{
@@ -977,7 +1054,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover,
@@ -1006,7 +1083,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
     .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
     .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
-    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .craft-track:hover, .commit-card:hover, .commit-pill:hover, .chip:hover, .work-card:hover, .grade:hover,
     .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
     .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
     .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
@@ -1014,7 +1091,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
     .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
     .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
-    .js .case-card:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .case-card:hover, .js .craft-track:hover, .js .commit-card:hover, .js .commit-pill:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
     .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
     .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
     .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
@@ -1212,6 +1289,22 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
         <article class="core-skill"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></span><h3>Thumbnail Design</h3></article>
       </div>
 
+      <div class="craft">
+        <div class="skill-group reveal craft-head"><h3>My Craft</h3><span aria-hidden="true"></span></div>
+        <div class="craft-panel reveal">
+          <div class="craft-ruler" aria-hidden="true"></div>
+          <div class="craft-tracks stagger">
+            <div class="craft-track"><span class="craft-label"><small>V1</small>Hook</span><span class="craft-clip" style="--x:0%;--r:38%">The first 2 seconds, engineered to stop the scroll</span></div>
+            <div class="craft-track"><span class="craft-label"><small>V2</small>Cut</span><span class="craft-clip" style="--x:6%;--r:8%">Pacing that never lets attention breathe out</span></div>
+            <div class="craft-track"><span class="craft-label"><small>V3</small>Motion</span><span class="craft-clip" style="--x:14%;--r:20%">Graphics that explain, not decorate</span></div>
+            <div class="craft-track"><span class="craft-label"><small>A1</small>Sound</span><span class="craft-clip" style="--x:4%;--r:4%">Music, SFX and silence, placed on purpose</span></div>
+            <div class="craft-track"><span class="craft-label"><small>V4</small>Colour</span><span class="craft-clip" style="--x:18%;--r:10%">A grade that makes phone footage feel premium</span></div>
+            <div class="craft-track"><span class="craft-label"><small>V5</small>Captions</span><span class="craft-clip" style="--x:10%;--r:16%">Built for silent viewers, word by word</span></div>
+            <div class="craft-track"><span class="craft-label"><small>V6</small>Thumbnail</span><span class="craft-clip" style="--x:24%;--r:24%">The promise the video then keeps</span></div>
+          </div>
+        </div>
+      </div>
+
       <div class="cine-strip reveal">
         <span class="cine-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"/></svg></span>
         <span class="cine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
@@ -1304,29 +1397,47 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
       </div>
       <div class="case-grid stagger">
         <article class="case-card">
-          <span class="case-tag">Real Estate</span>
-          <h3>Real Estate Video</h3>
-          <div class="case-row">
-            <span>The problem</span>
-            <p>Property videos get scrolled past in the first second.</p>
+          <div class="case-top">
+            <span class="case-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+            <span class="case-big-num" aria-hidden="true">01</span>
+            <span class="case-tag">Real Estate</span>
           </div>
-          <div class="case-row">
-            <span>My thinking</span>
-            <p>I opened with the <b>20-katha land 3D tracking shot</b> so the eye stops,
-               then kept price and location clear on screen so a buyer understands in seconds.</p>
+          <h3>The 1-Second Land Grab</h3>
+          <div class="case-flow">
+            <div class="case-row">
+              <span>The problem</span>
+              <p>Property videos die before the price is even mentioned. One scroll, gone.</p>
+            </div>
+            <div class="case-row">
+              <span>My move</span>
+              <p>I open on the 20-katha land in 3D tracking — the plot draws itself on screen while location, size and price land in the first seconds.</p>
+            </div>
+            <div class="case-row is-why">
+              <span>Why it works</span>
+              <p>The eye stops for movement. The buyer understands before the thumb moves again.</p>
+            </div>
           </div>
         </article>
         <article class="case-card">
-          <span class="case-tag">Creators</span>
-          <h3>Creator Content</h3>
-          <div class="case-row">
-            <span>The problem</span>
-            <p>Good content dies when viewers leave early.</p>
+          <div class="case-top">
+            <span class="case-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <span class="case-big-num" aria-hidden="true">02</span>
+            <span class="case-tag">Creators</span>
           </div>
-          <div class="case-row">
-            <span>My thinking</span>
-            <p>I cut for <b>retention</b>: strongest moment first, captions for silent
-               viewers, and a reason to watch till the end.</p>
+          <h3>Retention Is the Real Algorithm</h3>
+          <div class="case-flow">
+            <div class="case-row">
+              <span>The problem</span>
+              <p>Good content doesn't fail from bad quality. It fails because viewers leave early.</p>
+            </div>
+            <div class="case-row">
+              <span>My move</span>
+              <p>Strongest moment first. Dead air cut. Captions for silent viewers. An open loop that only closes at the end.</p>
+            </div>
+            <div class="case-row is-why">
+              <span>Why it works</span>
+              <p>Watch time is the signal every platform rewards. I edit for the last second, not just the first.</p>
+            </div>
           </div>
         </article>
       </div>
@@ -1477,6 +1588,16 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
           <p>I'm Faysal Ahmed Nafiz, a video editor &amp; motion designer for creators and brands who want more than a clean cut — they want reach, sales and trust.</p>
           <p>3+ years. 800+ projects. 20+ brands &amp; creators. From documentaries and real estate to promos and wedding films, every edit starts with one question: why would someone stop scrolling?</p>
           <p class="about-close">Hook. Story. Sound. Colour. Captions. Thumbnail. You send the footage — I send back a reason to watch.</p>
+          <div class="commit-card">
+            <p class="commit-title"><span class="commit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></span>My commitment to you</p>
+            <p class="commit-main">Clear communication. Honest timelines. Revisions without attitude.</p>
+            <p class="commit-date">If I give you a date, I deliver on that date.</p>
+            <div class="commit-pills">
+              <span class="commit-pill">Reply within 24 hours</span>
+              <span class="commit-pill">Brief confirmed before I start</span>
+              <span class="commit-pill">Delivery date told upfront</span>
+            </div>
+          </div>
         </div>
         <figure class="about-photo reveal reveal-delay" id="aboutPhoto">
           <div class="about-photo-frame" id="aboutPhotoFrame">
