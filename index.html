@@ -32,8 +32,8 @@
 <!-- fonts load in the background (variable files, one per family) so
      they never hold up the first paint: the page opens at once in a
      system font and swaps to Sora/Manrope the moment they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Cormorant+Garamond:ital,wght@1,600&display=swap"></noscript>
 <script>document.documentElement.className += " js";
 /* safety net only if the main script fails to run: it clears this
    timer as soon as the scroll-reveal observer is set up, so in
@@ -151,11 +151,25 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .avail i::after{content:"";position:absolute;inset:0;border-radius:50%;
     background:rgba(0,102,255,.35);animation:pulse 2s ease-out infinite}
   @keyframes pulse{0%{transform:scale(1);opacity:1}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
+  /* hero headline — premium display treatment: bold grotesque with
+     tight tracking, and "viral content" set as an elegant italic
+     serif accent in a blue gradient, for a creative editorial look */
   h1{
-    font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.025em;
-    font-size:clamp(2.25rem,4.6vw,3.35rem);line-height:1.12;margin:22px 0 0;
+    font-family:"Bricolage Grotesque",Sora,system-ui,sans-serif;
+    font-weight:760;letter-spacing:-.032em;
+    font-size:clamp(2.4rem,4.9vw,3.6rem);line-height:1.08;margin:22px 0 0;
+    text-wrap:balance;
   }
-  h1 .blue{color:var(--blue)}
+  h1 .blue{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-style:italic;font-weight:600;
+    font-size:1.14em;letter-spacing:-.012em;line-height:1;
+    color:var(--blue);
+    background:linear-gradient(92deg,#0066ff 8%,#2f8bff 52%,#0052cc 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    padding-right:.09em;padding-bottom:.07em;margin-bottom:-.07em;
+  }
   .hero-name{font-size:1.05rem;font-weight:800;margin:18px 0 0}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .hero-stats{
