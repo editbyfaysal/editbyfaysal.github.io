@@ -117,11 +117,12 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     transform:translateZ(0);
   }
   .nav{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
-  .brand{text-decoration:none;line-height:1.2;margin-right:auto;min-width:0}
+  .brand{display:block;text-decoration:none;line-height:1.2;margin-right:auto;min-width:0}
   .brand b{font-family:Sora,sans-serif;font-size:1rem;font-weight:700;display:block;letter-spacing:-.01em}
   .brand span{font-size:.78rem;color:var(--blue);font-weight:700}
   .nav nav{display:flex;gap:4px}
   .nav nav a{
+    display:inline-block;
     text-decoration:none;font-weight:600;font-size:.93rem;color:var(--muted);
     padding:8px 12px;border-radius:8px;transition:color .2s ease,background .2s ease;
   }
@@ -132,11 +133,10 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     border-radius:999px;padding:12px 24px;border:1px solid transparent;
     transition:background .2s ease,border-color .2s ease,transform .2s ease;
   }
-  .btn:hover{transform:translateY(-1px)}
   .btn-blue{background:var(--blue);color:#fff}
-  .btn-blue:hover{background:var(--blue-deep);box-shadow:0 8px 20px rgba(0,102,255,.25)}
+  .btn-blue:hover{background:var(--blue-deep)}
   .btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
-  .btn-outline:hover{border-color:#c4d4ea;box-shadow:var(--shadow)}
+  .btn-outline:hover{border-color:#c4d4ea}
   .btn-sm{padding:9px 18px;font-size:.9rem}
 
   /* ---------- hero ---------- */
@@ -157,12 +157,10 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   }
   h1 .blue{color:var(--blue)}
   .hero-name{font-size:1.05rem;font-weight:800;margin:18px 0 0}
-  .lede{font-size:1.08rem;color:var(--muted);max-width:32em;margin:10px 0 0}
-  .lede b{color:var(--ink)}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .hero-stats{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
-    margin-top:48px;padding-top:28px;border-top:1px solid var(--line);max-width:560px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+    margin-top:48px;padding-top:28px;border-top:1px solid var(--line);max-width:600px;
   }
   .hstat .num{
     font-family:Sora,sans-serif;font-weight:700;font-size:1.9rem;line-height:1;
@@ -179,10 +177,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--blue-soft);
     box-shadow:0 24px 50px rgba(16,30,51,.16);
   }
-  .portrait-wrap.is-hover .portrait-frame{box-shadow:0 34px 64px rgba(16,30,51,.22)}
   .portrait-img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
     transition:transform .45s ease}
-  .portrait-wrap.is-hover .portrait-img{transform:scale(1.035)}
+  .portrait-wrap.is-hover .portrait-img{transform:scale(1.015)}
   /* soft light that follows the cursor, only while it is on the photo */
   .portrait-shine{
     position:absolute;inset:0;pointer-events:none;opacity:0;
@@ -232,7 +229,11 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
      forces the phone to re-render the whole moving track through
      the mask every frame, which is what made scrolling stutter.
      Same fade, same loop, but the track now just slides on the GPU */
-  .marquee{position:relative;overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none}
+  /* 5px of breathing room (cancelled by the negative margin, so the
+     layout is unchanged) lets a hovered tile scale up without the
+     marquee's overflow clipping its top and bottom edges */
+  .marquee{position:relative;overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none;
+    padding:5px 0;margin:-5px 0}
   .marquee::before,.marquee::after{
     content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none;
   }
@@ -278,7 +279,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding:16px;
     transition:transform .25s ease,border-color .25s ease;
   }
-  .skill:hover{transform:translateY(-3px);border-color:#c4d4ea;box-shadow:var(--shadow)}
+  .skill:hover{border-color:#c4d4ea}
   .skill svg{width:21px;height:21px;color:var(--blue);display:block}
   .skill h3{font-family:Sora,sans-serif;font-weight:600;font-size:.93rem;line-height:1.3;margin:11px 0 3px}
   .skill p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.45}
@@ -296,7 +297,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding:5px 14px 5px 5px;font-weight:700;font-size:.89rem;background:#fff;
     transition:border-color .2s ease,transform .2s ease;
   }
-  .tool-chip:hover{border-color:#c4d4ea;transform:translateY(-2px)}
+  .tool-chip:hover{border-color:#c4d4ea}
   .tool-mark{
     width:30px;height:30px;border-radius:9px;flex:0 0 auto;overflow:hidden;
     display:grid;place-items:center;
@@ -326,11 +327,11 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     transition:transform .25s ease,border-color .25s ease;
   }
   .work-card:focus-visible{outline:3px solid rgba(0,102,255,.45);outline-offset:3px}
-  .work-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .work-card:hover{border-color:#c4d4ea}
   .thumb{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--blue-soft)}
   .work-meta{display:block}
   .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-  .work-card:hover .thumb img{transform:scale(1.04)}
+  .work-card:hover .thumb img{transform:scale(1.015)}
   .thumb .ph{
     position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;color:var(--muted);
@@ -396,7 +397,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     overflow:hidden;display:block;text-decoration:none;
     transition:transform .25s ease;
   }
-  .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .svc:hover{border-color:#c4d4ea}
   .svc img{width:100%;aspect-ratio:16/7;object-fit:cover}
   .svc-body{padding:24px}
   .svc h3{font-family:Sora,sans-serif;font-weight:600;margin:0 0 6px;font-size:1.2rem}
@@ -408,7 +409,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding:9px 17px;font-weight:700;font-size:.9rem;cursor:pointer;text-align:left;
     transition:border-color .2s ease,color .2s ease,transform .2s ease;
   }
-  .tag:hover{border-color:var(--blue);color:var(--blue-deep);transform:translateY(-2px)}
+  .tag:hover{border-color:var(--blue);color:var(--blue-deep)}
 
   /* colour grade slider */
   .grade{margin-top:36px;border-radius:var(--radius);overflow:hidden;position:relative;background:#0a2a6b}
@@ -432,11 +433,16 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding:7px 13px;font-weight:700;font-size:.88rem;background:rgba(10,32,72,.66);
   }
 
-  /* about */
+  /* about — four short paragraphs only */
   .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
-  .about-grid .big{font-size:1.2rem;line-height:1.55;margin:0;font-weight:600}
-  .about-grid .big b{color:var(--blue)}
-  .about-grid p{color:var(--muted)}
+  .about-copy p{margin:16px 0 0;color:var(--muted);font-size:1.02rem;line-height:1.65}
+  .about-copy p.about-opening{
+    margin-top:0;color:var(--ink);
+    font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.02em;
+    font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.3;
+  }
+  .about-copy p.about-opening .blue{color:var(--blue)}
+  .about-copy p.about-close{color:var(--ink);font-weight:700}
   /* same frame + cursor hover as the hero portrait: the figure only
      carries the scroll reveal and the 3D perspective, the inner frame
      tilts, so the two transforms never fight */
@@ -445,10 +451,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--blue-soft);
     box-shadow:0 24px 50px rgba(16,30,51,.14);
   }
-  .about-photo.is-hover .about-photo-frame{box-shadow:0 34px 64px rgba(16,30,51,.20)}
   .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
     transition:transform .45s ease}
-  .about-photo.is-hover img{transform:scale(1.035)}
+  .about-photo.is-hover img{transform:scale(1.015)}
   /* soft light that follows the cursor, only while it is on the photo */
   .about-photo-shine{
     position:absolute;inset:0;pointer-events:none;opacity:0;
@@ -467,7 +472,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     overflow:hidden;box-shadow:var(--shadow);
     transition:transform .25s ease;
   }
-  .award-card:hover{transform:translateY(-3px)}
   .award-photo{aspect-ratio:16/10;overflow:hidden;background:var(--blue-soft)}
   .award-photo img{width:100%;height:100%;object-fit:cover}
   .award-photo.pos-stage img{object-position:0% 0%} /* keep the Bangla Vision logo at top-left in frame */
@@ -618,7 +622,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
 
   footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:.92rem}
   .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  .foot a{font-weight:700;text-decoration:none;padding:6px 4px;color:var(--ink)}
+  .foot a{display:inline-block;font-weight:700;text-decoration:none;padding:6px 4px;color:var(--ink)}
   .foot a:hover{color:var(--blue)}
 
 
@@ -665,11 +669,12 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .cine-strip p{margin:3px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
   .cine-tags{display:flex;flex-wrap:wrap;gap:7px;flex:1 1 300px}
   .cine-tags span{
+    display:inline-block;
     background:#fff;border:1px solid var(--line);color:var(--ink);
     border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;white-space:nowrap;
     transition:border-color .2s ease,transform .2s ease;
   }
-  .cine-tags span:hover{border-color:#c4d4ea;transform:translateY(-2px)}
+  .cine-tags span:hover{border-color:#c4d4ea}
   /* little push-pin overlapping the panel's top-left corner, as if
      this portion is pinned onto the page */
   .cine-pin{
@@ -703,7 +708,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding-left:5px;box-shadow:0 14px 36px rgba(8,20,40,.4);
     transition:transform .25s ease,background .25s ease;
   }
-  .showreel-frame:hover .showreel-play{transform:translate(-50%,-50%) scale(1.07);background:#fff}
+  .showreel-frame:hover .showreel-play{transform:translate(-50%,-50%) scale(1.02);background:#fff}
   .showreel-meta{
     position:absolute;left:22px;right:22px;bottom:18px;color:#fff;pointer-events:none;
     display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
@@ -738,7 +743,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     padding:10px 18px 10px 10px;min-height:58px;
     transition:transform .25s ease,border-color .25s ease;
   }
-  .core-skill:hover{transform:translateY(-3px);border-color:#bcd2f5;box-shadow:var(--shadow)}
+  .core-skill:hover{border-color:#bcd2f5}
   .core-skill .cs-icon{
     width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
     background:var(--blue-soft);color:var(--blue-deep);
@@ -755,7 +760,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     border:1px solid var(--line);border-radius:16px;padding:14px;
     transition:transform .25s ease,border-color .25s ease;
   }
-  .svc-mini:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c4d4ea}
+  .svc-mini:hover{border-color:#c4d4ea}
   .svc-mini img{width:132px;height:84px;flex:0 0 auto;object-fit:cover;border-radius:11px}
   .svc-mini h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.02rem;margin:0 0 3px}
   .svc-mini p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
@@ -866,7 +871,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .tool-chip{font-size:.86rem;padding-right:12px}
     .nav{gap:16px}
     .brand span{font-size:.72rem}
-    .hero-stats{gap:16px;margin-top:38px}
+    .hero-stats{grid-template-columns:repeat(2,1fr);gap:24px 16px;margin-top:38px;max-width:360px}
     .hstat .num{font-size:1.45rem}
     .hstat .lbl{font-size:.78rem}
     .steps{grid-template-columns:1fr;gap:22px}
@@ -876,16 +881,112 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .creator-name{font-size:.56rem;left:5px;bottom:5px}
     .brand b{font-size:.94rem}
   }
+  /* ---------- universal hover pop ----------
+     Every visible card, box, tile, pill, frame and control grows
+     smoothly under the mouse cursor — one shared rule, so no
+     section is left out: nav, hero stats and pills, brand and
+     creator tiles, showreel, How I Think, skills, Cinematography,
+     tools, What I Edit, story cards, filters, every Selected Work
+     card, colour grade frame, process steps, Working With Me,
+     awards, About photo, FAQ, contact card and form, footer.
+     Transform only — no shadow, blur or filter repaint and no
+     layout shift — so scrolling and load speed are untouched.
+     Gated to a fine pointer that can truly hover: touch devices
+     pay nothing and get no sticky hover state. The `.js` copies of
+     the hover selectors match the specificity of the scroll-reveal
+     `.in` rules (which set transform:none), so grouped cards pop
+     too instead of being pinned at rest. Entrance animations run
+     on `animation` and simply take precedence until settled. */
+  @media (hover:hover) and (pointer:fine){
+    .brand, .nav nav a, .btn, .avail, .hstat, .logo-slot, .showreel-frame, .think-card,
+    .core-skill, .skill, .cine-strip, .cine-tags span, .tool-panel, .tool-chip, .svc,
+    .svc-mini, .tag, .case-card, .chip, .work-card, .grade, .p-step, .promise, .award-card,
+    .faq-item, .contact-card, .wa-number, .mail-link, input[type="text"], select, textarea,
+    .foot a, .lightbox-close{
+      position:relative;transform-origin:center;
+      transition:transform .22s cubic-bezier(.22,.61,.36,1);
+    }
+    /* keep each element's existing colour/border hover fade */
+    .btn{transition:transform .22s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
+    .chip{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,border-color .2s ease,background .2s ease}
+    .tag{transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease,color .2s ease}
+    .tool-chip,.cine-tags span{transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease}
+    .nav nav a,.foot a{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,background .2s ease}
+    .lightbox-close{transition:transform .22s cubic-bezier(.22,.61,.36,1),background .2s ease,border-color .2s ease}
+    .work-card,.core-skill,.skill,.svc-mini,.think-card,.case-card,
+    .promise,.tool-panel{
+      transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .25s ease;
+    }
+    .wa-number,.mail-link{transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease}
+    input[type="text"],select,textarea{
+      transition:transform .22s cubic-bezier(.22,.61,.36,1),border-color .2s ease,box-shadow .2s ease;
+    }
+    /* these three carry their own scroll reveal: keep its opacity
+       fade, but let the hover pop run at the shared 220ms */
+    .js .grade,.js .cine-strip,.js .contact-card{
+      transition:opacity .55s ease,transform .22s cubic-bezier(.22,.61,.36,1);
+    }
+    /* the shared pop: same smooth zoom everywhere, sitting cleanly
+       over neighbouring elements while it lasts */
+    .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
+    .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
+    .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
+    .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
+    .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
+    .js .btn:hover, .js .avail:hover, .js .hstat:hover, .js .logo-slot:hover,
+    .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
+    .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
+    .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
+    .js .case-card:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
+    .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
+    .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
+    .js .lightbox-close:hover{
+      transform:scale(1.03);z-index:2;
+    }
+    /* controls nested inside a popping panel grow a touch less on
+       their own, so panel + control together still read as one pop
+       instead of a double zoom */
+    .js .cine-tags span:hover,.js .tool-chip:hover,
+    .js .contact-card .btn:hover,.js .contact-card .wa-number:hover,
+    .js .contact-card .mail-link:hover,.js .contact-card input:hover,
+    .js .contact-card select:hover,.js .contact-card textarea:hover{
+      transform:scale(1.02);
+    }
+    /* photo frames tilt via JS transform and the hero pills sway via
+       animation transform, so their pop uses the separate `scale`
+       property — it composes with both instead of fighting them */
+    .portrait-frame,.about-photo-frame,.float-chip{
+      transform-origin:center;
+      transition:scale .22s cubic-bezier(.22,.61,.36,1);
+    }
+    .portrait-frame:hover,.about-photo-frame:hover{scale:1.03;z-index:2}
+    .float-chip{pointer-events:auto}
+    .float-chip:hover{scale:1.03;z-index:4}
+    /* no shadow repaint on hover — the scale carries the effect */
+    .btn-blue:hover,.btn-outline:hover,.skill:hover,.work-card:hover,
+    .svc:hover,.core-skill:hover,.svc-mini:hover{box-shadow:none}
+  }
   /* phones have no hover, but a touch still triggers :hover — the
      lift/shadow transitions then fire mid-scroll and stick after
      the tap, which reads as lag. Hover effects stay exactly as
      they are on mouse/trackpad devices; touch simply skips them */
   @media (hover:none){
-    .btn:hover,.skill:hover,.tool-chip:hover,.work-card:hover,
-    .work-card:hover .thumb img,.svc:hover,.tag:hover,
-    .core-skill:hover,.svc-mini:hover,
-    .cine-tags span:hover,.showreel-frame:hover img{transform:none;box-shadow:none}
-    .award-card:hover{transform:none}
+    .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
+    .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
+    .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
+    .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
+    .foot a:hover, .lightbox-close:hover,
+    .portrait-frame:hover,.about-photo-frame:hover,.float-chip:hover,
+    .work-card:hover .thumb img,.showreel-frame:hover img{
+      transform:none;scale:none;
+    }
+    .btn:hover,.skill:hover,.work-card:hover,.svc:hover,
+    .core-skill:hover,.svc-mini:hover{box-shadow:none}
     .showreel-frame:hover .showreel-play{transform:translate(-50%,-50%)}
     .btn-blue:hover{background:var(--blue)}
     .btn-outline:hover{border-color:var(--line)}
@@ -894,12 +995,35 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     .chip[aria-pressed="true"]:hover{color:#fff;border-color:var(--blue)}
     .marquee:hover .marquee-track{animation-play-state:running}
   }
-  .btn:active,.chip:active,.tag:active{transform:scale(.98)}
+  .btn:active,.chip:active,.tag:active,
+  .js .btn:active,.js .chip:active,.js .tag:active{transform:scale(.98)}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .js .reveal,.js .reveal-soft,.js .stagger > *,.js .work-card{opacity:1;transform:none}
     .marquee-track{animation:none!important}
+    /* no hover pop either — colour/border hover cues remain */
+    .brand:hover, .nav nav a:hover, .btn:hover, .avail:hover, .hstat:hover, .logo-slot:hover,
+    .showreel-frame:hover, .think-card:hover, .core-skill:hover, .skill:hover,
+    .cine-strip:hover, .cine-tags span:hover, .tool-panel:hover, .tool-chip:hover, .svc:hover,
+    .svc-mini:hover, .tag:hover, .case-card:hover, .chip:hover, .work-card:hover, .grade:hover,
+    .p-step:hover, .promise:hover, .award-card:hover, .faq-item:hover, .contact-card:hover,
+    .wa-number:hover, .mail-link:hover, input[type="text"]:hover, select:hover, textarea:hover,
+    .foot a:hover, .lightbox-close:hover, .js .brand:hover, .js .nav nav a:hover,
+    .js .btn:hover, .js .avail:hover, .js .hstat:hover, .js .logo-slot:hover,
+    .js .showreel-frame:hover, .js .think-card:hover, .js .core-skill:hover, .js .skill:hover,
+    .js .cine-strip:hover, .js .cine-tags span:hover, .js .tool-panel:hover,
+    .js .tool-chip:hover, .js .svc:hover, .js .svc-mini:hover, .js .tag:hover,
+    .js .case-card:hover, .js .chip:hover, .js .work-card:hover, .js .grade:hover,
+    .js .p-step:hover, .js .promise:hover, .js .award-card:hover, .js .faq-item:hover,
+    .js .contact-card:hover, .js .wa-number:hover, .js .mail-link:hover,
+    .js input[type="text"]:hover, .js select:hover, .js textarea:hover, .js .foot a:hover,
+    .js .lightbox-close:hover,
+    .portrait-frame:hover,.about-photo-frame:hover,.float-chip:hover,
+    .work-card:hover .thumb img,.showreel-frame:hover img{
+      transform:none!important;scale:none!important;
+    }
+    .showreel-frame:hover .showreel-play{transform:translate(-50%,-50%)!important}
   }
 </style>
 </head>
@@ -924,8 +1048,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
         <span class="avail"><i></i> Available for new projects</span>
         <h1>I help creators grow reach, sales &amp; <span class="blue">viral content</span></h1>
         <p class="hero-name">Faysal Ahmed Nafiz · Video Editor and Motion Designer</p>
-        <p class="lede"><b>800+ projects delivered</b> • <b>12M+ organic views</b> •
-          Working with creators &amp; brands</p>
         <div class="cta-row">
           <a class="btn btn-blue" href="#work">▶&nbsp; See my work</a>
           <a class="btn btn-outline" href="https://wa.me/8801907857087" target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -942,6 +1064,10 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
           <div class="hstat">
             <span class="num"><span data-count="9">9</span><small>/10</small></span>
             <span class="lbl">Client satisfaction</span>
+          </div>
+          <div class="hstat">
+            <span class="num"><span data-count="20">20</span><em>+</em></span>
+            <span class="lbl">Brands &amp; Creators</span>
           </div>
         </div>
       </div>
@@ -1346,15 +1472,11 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
         <h2>About me</h2>
       </div>
       <div class="about-grid">
-        <div class="reveal">
-          <p class="big">I'm <b>Faysal Ahmed Nafiz</b>, a professional video editor with
-            <b>3 Years+ Experience</b> across short-form and long-form content.</p>
-          <p>My work covers documentaries, real estate, promo and promotional videos, wedding films,
-             corporate videos, app promotional videos and sales animation. Whatever the format,
-             the goal is the same: a clean edit that is easy to watch and clear in what it says.</p>
-          <p>Editing is only part of what I bring. I also understand the
-             shoot behind the footage — planning, scripting and directing talent — so the edit
-             starts working long before the timeline opens.</p>
+        <div class="reveal about-copy">
+          <p class="about-opening">Footage is easy. <span class="blue">Attention is hard.</span> That's where I come in.</p>
+          <p>I'm Faysal Ahmed Nafiz, a video editor &amp; motion designer for creators and brands who want more than a clean cut — they want reach, sales and trust.</p>
+          <p>3+ years. 800+ projects. 20+ brands &amp; creators. From documentaries and real estate to promos and wedding films, every edit starts with one question: why would someone stop scrolling?</p>
+          <p class="about-close">Hook. Story. Sound. Colour. Captions. Thumbnail. You send the footage — I send back a reason to watch.</p>
         </div>
         <figure class="about-photo reveal reveal-delay" id="aboutPhoto">
           <div class="about-photo-frame" id="aboutPhotoFrame">
