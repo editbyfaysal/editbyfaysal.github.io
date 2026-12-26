@@ -27,8 +27,8 @@
 <!-- fonts load in the background (variable files, one per family) so
      they never hold up the first paint: the page opens at once in a
      system font and swaps to Sora/Manrope the moment they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&family=Hind+Siliguri:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&family=Hind+Siliguri:wght@600&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600..700&family=Manrope:wght@400..800&display=swap"></noscript>
 <script>document.documentElement.className += " js";
 /* safety net only if the main script fails to run: it clears this
    timer as soon as the scroll-reveal observer is set up, so in
@@ -64,7 +64,6 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   button,input,select,textarea{font:inherit;color:inherit}
   ::selection{background:var(--blue);color:#fff}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .bn{font-family:"Hind Siliguri",Manrope,sans-serif}
 
   /* plain clean background: white page, pale soft sections, no decorative layers */
   .hero{position:relative;overflow:clip}
@@ -136,11 +135,10 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,102,255,.4)}70%{box-shadow:0 0 0 7px rgba(0,102,255,0)}100%{box-shadow:0 0 0 0 rgba(0,102,255,0)}}
   h1{
     font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.025em;
-    font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;margin:22px 0 0;
+    font-size:clamp(2.25rem,4.6vw,3.35rem);line-height:1.12;margin:22px 0 0;
   }
   h1 .blue{color:var(--blue)}
   .hero-name{font-size:1.05rem;font-weight:800;margin:18px 0 0}
-  .hero-name .bn{color:var(--muted);font-weight:600}
   .lede{font-size:1.08rem;color:var(--muted);max-width:32em;margin:10px 0 0}
   .lede b{color:var(--ink)}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -488,6 +486,86 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   .step h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.05rem;margin:8px 0 6px}
   .step p{margin:0;color:var(--muted);font-size:.92rem}
 
+  /* ---------- trust-first sections: how I think / case thinking /
+     working with me / FAQ — text only, light, same white-blue
+     language, no images so the page stays fast ---------- */
+  #thinking{padding:48px 0 72px}
+  #caseStudies{padding:0 0 72px}
+  #process{padding-bottom:56px}
+  #working{padding:0 0 64px}
+  #faq{padding:72px 0 0}
+  #contact{padding-top:56px}
+  .think-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .think-card{
+    background:var(--soft);border:1px solid var(--line);border-radius:16px;
+    padding:22px;transition:border-color .25s ease;
+  }
+  .think-card:hover{border-color:#c4d4ea}
+  .think-num{
+    font-family:Sora,sans-serif;font-weight:700;font-size:.85rem;color:var(--blue);
+    letter-spacing:.06em;
+  }
+  .think-card h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.08rem;line-height:1.3;margin:10px 0 6px}
+  .think-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .case-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px;transition:border-color .25s ease;
+  }
+  .case-card:hover{border-color:#c4d4ea}
+  .case-tag{
+    display:inline-block;background:var(--blue-soft);color:var(--blue-deep);
+    border-radius:999px;padding:4px 13px;font-size:.78rem;font-weight:800;
+    letter-spacing:.04em;
+  }
+  .case-card h3{font-family:Sora,sans-serif;font-weight:600;font-size:1.15rem;margin:14px 0 0}
+  .case-row{margin-top:16px}
+  .case-row span{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:3px;
+  }
+  .case-row p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
+  .case-row p b{color:var(--ink);font-weight:700}
+  .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .promise{
+    display:flex;gap:11px;align-items:flex-start;
+    background:var(--soft);border:1px solid var(--line);border-radius:16px;
+    padding:18px;transition:border-color .25s ease;
+  }
+  .promise:hover{border-color:#c4d4ea}
+  .promise svg{width:20px;height:20px;flex:0 0 auto;color:var(--blue);margin-top:2px}
+  .promise p{margin:0;font-weight:700;font-size:.95rem;line-height:1.45}
+  .faq-list{max-width:760px;border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{
+    list-style:none;cursor:pointer;position:relative;
+    font-family:Sora,sans-serif;font-weight:600;font-size:1.02rem;
+    padding:18px 44px 18px 0;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{
+    content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--blue-soft);color:var(--blue-deep);
+    font-family:Manrope,sans-serif;font-weight:800;font-size:1.05rem;line-height:1;
+  }
+  .faq-item[open] summary::after{content:"–"}
+  .faq-item p{margin:0;padding:0 44px 20px 0;color:var(--muted);font-size:.96rem;line-height:1.65}
+  @media (max-width:900px){
+    .think-grid{grid-template-columns:1fr}
+    .case-grid{grid-template-columns:1fr}
+    .promise-grid{grid-template-columns:1fr 1fr}
+    #thinking{padding:40px 0 56px}
+    #caseStudies{padding-bottom:56px}
+    #faq{padding-top:56px}
+  }
+  @media (max-width:560px){
+    .promise-grid{grid-template-columns:1fr}
+    .think-card,.case-card{padding:20px}
+    .faq-item summary{font-size:.98rem;padding:16px 40px 16px 0}
+    .faq-item p{padding-right:8px}
+  }
+
   /* contact */
   .contact-card{
     background:var(--soft);border:1px solid var(--line);border-radius:24px;
@@ -824,11 +902,10 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="avail"><i></i> Available for new projects</span>
-        <h1>Video that holds <span class="blue">attention.</span></h1>
-        <p class="hero-name">Faysal Ahmed Nafiz <span class="bn">· ফয়সাল আহমেদ নাফিজ</span></p>
-        <p class="lede">I help <b>creators and brands</b> grow with scroll-stopping videos —
-          <b>800+ projects</b> delivered and <b>12M+ organic views</b> proven, working with
-          clients <b>nationally and internationally</b>.</p>
+        <h1>I help creators grow reach, sales &amp; <span class="blue">viral content</span></h1>
+        <p class="hero-name">Faysal Ahmed Nafiz · Video Editor and Motion Designer</p>
+        <p class="lede"><b>800+ projects delivered</b> • <b>12M+ organic views</b> •
+          Working with creators &amp; brands</p>
         <div class="cta-row">
           <a class="btn btn-blue" href="#work">▶&nbsp; See my work</a>
           <a class="btn btn-outline" href="https://wa.me/8801907857087" target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -850,7 +927,7 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
       </div>
 
       <!-- PHOTO: to change the portrait, replace assets/portrait.webp with a new photo
-           (same file name) — ছবি বদলাতে assets/portrait.webp ফাইলটা বদলে দিলেই হবে।
+           (same file name) and the new photo will appear.
            The four tiny .float-chip badges float in fixed spots around the photo,
            swaying gently side to side; edit their text freely. -->
       <div class="portrait-wrap" id="portraitWrap">
@@ -881,9 +958,9 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
   </div>
 
   <!-- ===== BRANDS + CREATORS LOOPS =====
-       আসল ব্র্যান্ড লোগো (assets/brands/) আর creator ছবি (assets/creators/)।
-       সব টাইল একই শেপের (4:3) — নতুন কিছু যোগ করতে হলে একই মাপে crop করে
-       একটা .logo-slot কপি করে বসালেই হবে। -->
+       Real brand logos (assets/brands/) and creator photos (assets/creators/).
+       Every tile is the same shape (4:3) — to add a new one, crop it to the
+       same size and copy a .logo-slot. -->
   <div class="loops">
     <div class="wrap">
       <p class="loop-label reveal">Brands I've worked with</p>
@@ -938,6 +1015,34 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
             <span class="showreel-tag">SHOWREEL</span>
           </span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW I THINK ================= -->
+  <section class="block" id="thinking">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How I Think</h2>
+        <p>Before I touch the timeline, this is how I look at your video — so you know
+           I'm thinking about your audience, not just the edit.</p>
+      </div>
+      <div class="think-grid stagger">
+        <article class="think-card">
+          <span class="think-num" aria-hidden="true">01</span>
+          <h3>Hook First</h3>
+          <p>The first 2 seconds decide everything. I open with the strongest moment, not the introduction.</p>
+        </article>
+        <article class="think-card">
+          <span class="think-num" aria-hidden="true">02</span>
+          <h3>Retention Over Decoration</h3>
+          <p>Pretty effects don't hold people. Pacing, cuts and captions do.</p>
+        </article>
+        <article class="think-card">
+          <span class="think-num" aria-hidden="true">03</span>
+          <h3>Every Edit Has a Goal</h3>
+          <p>Reach, sales or trust — I ask the goal first, then edit towards it.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -1043,6 +1148,45 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     </div>
   </section>
 
+  <!-- ================= THE THINKING BEHIND THE WORK ================= -->
+  <section class="block" id="caseStudies">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>The Thinking Behind the Work</h2>
+        <p>Anyone can show finished videos. Here is how I approach two kinds of work
+           I do most — the problem first, then my thinking.</p>
+      </div>
+      <div class="case-grid stagger">
+        <article class="case-card">
+          <span class="case-tag">Real Estate</span>
+          <h3>Real Estate Video</h3>
+          <div class="case-row">
+            <span>The problem</span>
+            <p>Property videos get scrolled past in the first second.</p>
+          </div>
+          <div class="case-row">
+            <span>My thinking</span>
+            <p>I opened with the <b>20-katha land 3D tracking shot</b> so the eye stops,
+               then kept price and location clear on screen so a buyer understands in seconds.</p>
+          </div>
+        </article>
+        <article class="case-card">
+          <span class="case-tag">Creators</span>
+          <h3>Creator Content</h3>
+          <div class="case-row">
+            <span>The problem</span>
+            <p>Good content dies when viewers leave early.</p>
+          </div>
+          <div class="case-row">
+            <span>My thinking</span>
+            <p>I cut for <b>retention</b>: strongest moment first, captions for silent
+               viewers, and a reason to watch till the end.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= WORK ================= -->
   <section class="block soft" id="work">
     <div class="wrap">
@@ -1115,6 +1259,34 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
     </div>
   </section>
 
+  <!-- ================= WORKING WITH ME ================= -->
+  <section class="block" id="working">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Working With Me</h2>
+        <p>The things clients worry about before hiring — answered upfront.</p>
+      </div>
+      <div class="promise-grid stagger">
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+          <p>Reply within 24 hours</p>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+          <p>Brief confirmed before I start</p>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+          <p>Delivery date told upfront — no surprises</p>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>
+          <p>2 revisions included</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= AWARDS & RECOGNITION ================= -->
   <section class="block" id="awards">
     <div class="wrap">
@@ -1170,6 +1342,34 @@ window.__revealFallback = setTimeout(function(){document.querySelectorAll(".reve
             <span class="about-photo-shine" aria-hidden="true"></span>
           </div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Questions, answered</h2>
+        <p>Quick answers before you message me.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>How do I send footage?</summary>
+          <p>Just share a Google Drive link. I handle the rest.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does payment work?</summary>
+          <p>50% advance to start, the rest after delivery.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I start with one video?</summary>
+          <p>Yes. Start with a single trial video, then decide.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How fast is delivery?</summary>
+          <p>Reels within 48 hours. For longer videos, I confirm the date before starting.</p>
+        </details>
       </div>
     </div>
   </section>
